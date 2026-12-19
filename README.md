@@ -31,18 +31,17 @@ python finding_heads/download.py && python finding_heads/measure.py && python fi
 python fairvlmed_finetune/build_train_data.py && python finding_heads/recalib.py
 python method_b_small/prep.py && python method_b_small/run3/prep3.py && python method_b_small/run3/train3.py all && python method_b_small/gen.py run3
 ```
-
 ## Models
-| Model | Role in this code | 
-|---|---|---|
-| FundusExpert | answers Fundus-MMBench questions (`fundusexpert_repro/`)  
-| FundusExpert-mini | frozen image encoder: features for the C/D head and the cross-attention model 
-| Qwen2.5-0.5B-Instruct | frozen language model inside the cross-attention model  
 
-No model weights or trained checkpoints are included. The Perceiver resampler, the cross-attention blocks and the C/D head are trained by the scripts in this repository.
+| Model | Role in this code |
+|---|---|
+| FundusExpert | Answers Fundus-MMBench questions (`fundusexpert_repro/`). |
+| FundusExpert-mini | Frozen image encoder that extracts features for the C/D head and cross-attention model. |
+| Qwen2.5-0.5B-Instruct | Frozen language model used inside the cross-attention model. |
+
+The Perceiver resampler, the cross-attention blocks and the C/D head are trained by the scripts in this repository.
 
 ## Data and third-party code
 Fundus-MMBench, Harvard-FairVLMed and Harvard-FairSeg are not included. Obtain them from their original sources and use them under their own licences.
 - `vlmevalkit_local.patch` modifies [VLMEvalKit](https://github.com/open-compass/VLMEvalKit) (Apache-2.0) and contains a few of its lines as patch context.
 - `prototype/method_b_small/model.py` follows the design of [OpenFlamingo](https://github.com/mlfoundations/open_flamingo) (resampler and gated cross-attention).
-- No FundusExpert code is included. The scripts import it from your own clone (Apache-2.0).

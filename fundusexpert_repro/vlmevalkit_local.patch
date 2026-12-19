@@ -1,0 +1,47 @@
+diff --git a/vlmeval/config.py b/vlmeval/config.py
+index 70ff76b..e2aec0b 100644
+--- a/vlmeval/config.py
++++ b/vlmeval/config.py
+@@ -1227,6 +1227,9 @@ internvl2_5 = {
+     "InternVL2_5-8B": partial(
+         vlm.InternVLChat, model_path="OpenGVLab/InternVL2_5-8B", version="V2.0"
+     ),
++    "FundusExpert": partial(
++        vlm.InternVLChat, model_path=os.environ.get("FUNDUSEXPERT_PATH", "MeteorElf/FundusExpert"), version="V2.0"
++    ),
+     "InternVL2_5-26B": partial(
+         vlm.InternVLChat, model_path="OpenGVLab/InternVL2_5-26B", version="V2.0"
+     ),
+diff --git a/vlmeval/vlm/internvl/internvl_chat.py b/vlmeval/vlm/internvl/internvl_chat.py
+index be73f87..044af46 100644
+--- a/vlmeval/vlm/internvl/internvl_chat.py
++++ b/vlmeval/vlm/internvl/internvl_chat.py
+@@ -178,13 +178,21 @@ class InternVLChat(BaseModel):
+             torch.cuda.set_device(0)
+             self.device = 'cuda'
+         else:
+-            self.model = AutoModel.from_pretrained(
+-                model_path,
+-                torch_dtype=torch.bfloat16,
+-                trust_remote_code=True,
+-                low_cpu_mem_usage=True,
+-                device_map="auto").eval()
+-            self.device = 'cuda'
++            if torch.cuda.is_available():
++                self.model = AutoModel.from_pretrained(
++                    model_path,
++                    torch_dtype=torch.bfloat16,
++                    trust_remote_code=True,
++                    low_cpu_mem_usage=True,
++                    device_map="auto").eval()
++                self.device = 'cuda'
++            else:
++                self.device = 'mps' if torch.backends.mps.is_available() else 'cpu'
++                self.model = AutoModel.from_pretrained(
++                    model_path,
++                    torch_dtype=torch.bfloat16,
++                    trust_remote_code=True,
++                    low_cpu_mem_usage=True).eval().to(self.device)
+ 
+         if best_of_n > 1:
+             assert version == 'V2.0', 'only support BoN evaluation with version==V2.0'

@@ -33,11 +33,11 @@ python method_b_small/prep.py && python method_b_small/run3/prep3.py && python m
 ```
 
 ## Models
-| Model | Role in this code | Source |
+| Model | Role in this code | 
 |---|---|---|
-| FundusExpert | answers Fundus-MMBench questions (`fundusexpert_repro/`) | https://huggingface.co/MeteorElf/FundusExpert |
-| FundusExpert-mini | frozen image encoder: features for the C/D head and the cross-attention model | see original paper |
-| Qwen2.5-0.5B-Instruct | frozen language model inside the cross-attention model | see original paper |
+| FundusExpert | answers Fundus-MMBench questions (`fundusexpert_repro/`)  
+| FundusExpert-mini | frozen image encoder: features for the C/D head and the cross-attention model 
+| Qwen2.5-0.5B-Instruct | frozen language model inside the cross-attention model  
 
 No model weights or trained checkpoints are included. The Perceiver resampler, the cross-attention blocks and the C/D head are trained by the scripts in this repository.
 

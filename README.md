@@ -1,6 +1,6 @@
 # automated-glaucoma-reports
 
-Code only: a FundusExpert reproduction on Fundus-MMBench, and a Flamingo-style cross-attention model (frozen LM + Perceiver resampler + tanh-gated cross-attention) that reads fundus-image features alongside the clinical note.
+A FundusExpert reproduction on Fundus-MMBench, and a Flamingo-style cross-attention model (frozen LM + Perceiver resampler + tanh-gated cross-attention) that reads fundus-image features alongside the clinical note.
 
 ## Contents
 - `fundusexpert_repro/`: `eval_simple.py` (multiple-choice evaluation), `sanity_check.py` (one-row check), `vlmevalkit_local.patch` (adds a `FundusExpert` entry to VLMEvalKit and runs without CUDA).
